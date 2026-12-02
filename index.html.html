@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Roast & Grill - Digital Menu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: #f4f6f8; color: #222; padding-bottom: 90px; }
+  header { background: linear-gradient(135deg, #111827, #1f2937); color: #fff; padding: 20px; text-align: center; }
+  header h1 { font-size: 22px; margin-bottom: 4px; }
+  header p { font-size: 13px; color: #9ca3af; }
+  .tabs { display: flex; justify-content: center; gap: 10px; padding: 14px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .tab { padding: 8px 16px; border-radius: 20px; border: none; background: #e5e7eb; font-weight: 600; cursor: pointer; }
+  .tab.active { background: #16a34a; color: #fff; }
+  .menu { max-width: 500px; margin: 16px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; padding: 14px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .info h3 { font-size: 16px; margin-bottom: 4px; }
+  .info p { font-size: 12px; color: #666; margin-bottom: 6px; }
+  .price { font-weight: bold; color: #16a34a; font-size: 15px; }
+  .btn { background: #111827; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #16a34a; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; max-width: 500px; margin: 0 auto; border-radius: 14px 14px 0 0; }
+  .wa-btn { background: #fff; color: #16a34a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>? JLT Roast & Grill Cafe</h1>
+  <p>Scan • Order • Direct to WhatsApp (No Commission)</p>
+</header>
+<div class="tabs">
+  <button class="tab active">All Items</button>
+  <button class="tab">Burgers & Grill</button>
+  <button class="tab">Coffee & Drinks</button>
+</div>
+<div class="menu">
+  <div class="card">
+    <div class="info">
+      <h3>Smoky Wagyu Beef Burger</h3>
+      <p>Double patty, cheddar, house smoky sauce & fries</p>
+      <span class="price">AED 42</span>
+    </div>
+    <button class="btn" onclick="add(42, 'Smoky Wagyu Beef Burger')">+ Add</button>
+  </div>
+  <div class="card">
+    <div class="info">
+      <h3>Charcoal Chicken Tikka Platter</h3>
+      <p>Marinated half chicken, garlic paste & fresh naan</p>
+      <span class="price">AED 38</span>
+    </div>
+    <button class="btn" onclick="add(38, 'Charcoal Chicken Tikka')">+ Add</button>
+  </div>
+  <div class="card">
+    <div class="info">
+      <h3>Iced Spanish Latte</h3>
+      <p>Rich espresso with chilled condensed milk</p>
+      <span class="price">AED 22</span>
+    </div>
+    <button class="btn" onclick="add(22, 'Iced Spanish Latte')">+ Add</button>
+  </div>
+  <div class="card">
+    <div class="info">
+      <h3>Zafran Karak Chai</h3>
+      <p>Freshly brewed saffron cardamom tea</p>
+      <span class="price">AED 12</span>
+    </div>
+    <button class="btn" onclick="add(12, 'Zafran Karak Chai')">+ Add</button>
+  </div>
+</div>
+<div class="cart-bar">
+  <div>
+    <strong id="count">2 Items Selected</strong><br>
+    <span id="total">Total: AED 64</span>
+  </div>
+  <button class="wa-btn" onclick="orderWA()">Send Order on WhatsApp ?</button>
+</div>
+<script>
+  let items = ['Smoky Wagyu Beef Burger', 'Iced Spanish Latte'];
+  let total = 64;
+  function add(price, name) {
+    items.push(name);
+    total += price;
+    document.getElementById('count').innerText = items.length + ' Items Selected';
+    document.getElementById('total').innerText = 'Total: AED ' + total;
+  }
+  function orderWA() {
+    let text = 'New Order from Digital Menu:%0A- ' + items.join('%0A- ') + '%0A*Total: AED ' + total + '*';
+    window.open('https://wa.me/971500000000?text=' + text, '_blank');
+  }
+</script>
+</body>
+</html>
